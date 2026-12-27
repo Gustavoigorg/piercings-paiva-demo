@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piercings Paiva | São Luís e região, a domicílio</title>
+<meta name="description" content="Piercings com estilo e cuidado em São Luís e região. Atendimento a domicílio, joias inclusas em serviços selecionados. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0a0a0b;--grafite:#161618;--prata:#e8e8ea;--cinza:#a7a7ad;--linha:#2b2b2f;--verde:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--preto)}
+body{background:var(--preto);color:var(--prata);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.topo{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);mix-blend-mode:difference}
+.marca{font-family:Anton,'Arial Black',Archivo,sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.topo a{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--prata);padding-bottom:2px}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,5vw,72px);padding:110px clamp(20px,5vw,64px) 64px}
+.hero h1{font-family:Anton,'Arial Black',Archivo,sans-serif;font-weight:400;font-size:clamp(58px,9.5vw,138px);line-height:.92;text-transform:uppercase}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--prata)}
+.hero p{max-width:46ch;color:var(--cinza);font-size:clamp(17px,1.6vw,20px);margin:26px 0 32px}
+.hero p strong{color:var(--prata)}
+.botao{display:inline-block;background:var(--prata);color:#0a0a0b;font-weight:700;font-size:17px;text-decoration:none;padding:16px 30px;border-radius:999px;transition:transform .25s}
+.botao:hover{transform:translateY(-2px)}
+.palco{perspective:1100px}
+.cartao{position:relative;border-radius:28px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 90px rgba(0,0,0,.65);cursor:grab;touch-action:pan-y}
+.cartao:active{cursor:grabbing}
+.cartao img{width:100%;height:min(72svh,680px);object-fit:cover;object-position:38% 30%}
+.cartao figcaption{position:absolute;left:20px;bottom:18px;background:rgba(10,10,11,.72);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;transform:translateZ(46px)}
+.brilho{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,25%),rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+.dica{color:var(--cinza);font-size:14px;margin-top:14px;text-align:center}
+.faixa{border-block:1px solid var(--linha);padding:22px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;gap:14px 44px;font-size:16px}
+.faixa b{font-family:Anton,'Arial Black',Archivo,sans-serif;font-weight:400;font-size:24px;margin-right:8px}
+section{padding:clamp(64px,9vw,120px) clamp(20px,5vw,64px)}
+h2{font-family:Anton,'Arial Black',Archivo,sans-serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:.98;text-transform:uppercase;max-width:14ch}
+.sub{color:var(--cinza);max-width:52ch;margin-top:18px;font-size:17px}
+.tipos{margin-top:48px;border-top:1px solid var(--linha)}
+.tipo{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 4px;border-bottom:1px solid var(--linha);text-decoration:none;transition:padding-left .25s,background .25s}
+.tipo:hover{padding-left:16px;background:var(--grafite)}
+.tipo b{font-family:Anton,'Arial Black',Archivo,sans-serif;font-weight:400;font-size:clamp(28px,4vw,46px);text-transform:uppercase}
+.tipo span{color:var(--cinza);text-align:right;font-size:15px;max-width:34ch}
+.montar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.joia{border-radius:28px;overflow:hidden}
+.joia img{width:100%;height:100%;min-height:420px;object-fit:cover}
+label{display:block;font-weight:700;margin:26px 0 10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.opcao{border:1px solid var(--linha);background:transparent;color:var(--prata);font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:48px;transition:background .2s,color .2s}
+.opcao[aria-pressed="true"]{background:var(--prata);color:#0a0a0b;border-color:var(--prata)}
+input,select{width:100%;background:var(--grafite);border:1px solid var(--linha);color:var(--prata);font:inherit;padding:14px 16px;border-radius:14px;min-height:52px}
+.resumo{margin-top:30px;border:1px solid var(--linha);border-radius:20px;padding:22px}
+.resumo p{color:var(--cinza)}
+.resumo strong{color:var(--prata)}
+.enviar{display:block;text-align:center;background:var(--verde);color:#06280f;font-weight:800;font-size:18px;text-decoration:none;padding:18px;border-radius:999px;margin-top:18px}
+.cuidado{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);margin-top:48px}
+.cuidado h3{font-size:20px;margin-bottom:10px}
+.cuidado p{color:var(--cinza)}
+footer{padding:48px clamp(20px,5vw,64px) 110px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--cinza)}
+footer b{color:var(--prata);font-family:Anton,'Arial Black',Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px}
+.flutuante{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--verde);color:#06280f;font-weight:800;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+:focus-visible{outline:3px solid var(--prata);outline-offset:3px}
+@media(max-width:860px){
+.flutuante{padding:13px 18px;font-size:15px;right:14px;bottom:14px}
+.hero h1{font-size:54px}
+.hero{grid-template-columns:1fr;padding-top:96px}
+.cartao img{height:56svh}
+.montar{grid-template-columns:1fr}
+.joia img{min-height:300px}
+.cuidado{grid-template-columns:1fr}
+.tipo{flex-direction:column;gap:4px}
+.tipo span{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+<div class="marca">Piercings Paiva</div>
+<a href="https://www.instagram.com/piercings.paiva" target="_blank" rel="noopener">@piercings.paiva</a>
+</header>
+
+<main>
+<div class="hero">
+<div>
+<h1>Teu piercing <span>sem sair</span> de casa</h1>
+<p>Atendimento <strong>a domicílio em São Luís e região</strong>, com estilo e cuidado. Em serviços selecionados, <strong>a joia já vem inclusa</strong>. Tu escolhe o furo, eu levo o resto.</p>
+<a class="botao" href="#montar">Montar meu agendamento</a>
+</div>
+<div class="palco">
+<figure class="cartao" id="cartao">
+<img src="img/orelha.jpg" alt="Orelha com vários piercings e joias douradas em fundo escuro">
+<div class="brilho"></div>
+<figcaption>694 trabalhos no Instagram</figcaption>
+</figure>
+<p class="dica">Arrasta a foto pra girar</p>
+</div>
+</div>
+
+<div class="faixa">
+<div><b>694</b> posts de trabalho</div>
+<div><b>1.144</b> seguidores</div>
+<div><b>Casa</b> atendimento a domicílio</div>
+<div><b>Joia</b> inclusa em serviços selecionados</div>
+</div>
+
+<section>
+<h2>Os furos que ele mais faz</h2>
+<p class="sub">Direto do feed do Paiva. Toca num tipo e ele já entra no teu agendamento aqui embaixo.</p>
+<div class="tipos">
+<a class="tipo" href="#montar" data-tipo="Transversal"><b>Transversal</b><span>Atravessa a parte de cima da orelha</span></a>
+<a class="tipo" href="#montar" data-tipo="Nostril"><b>Nostril</b><span>Na aba do nariz, clássico que combina com tudo</span></a>
+<a class="tipo" href="#montar" data-tipo="Tragus"><b>Tragus</b><span>Na cartilagem da frente da orelha</span></a>
+<a class="tipo" href="#montar" data-tipo="Labret lateral"><b>Labret lateral</b><span>No canto da boca, discreto ou chamativo</span></a>
+<a class="tipo" href="#montar" data-tipo="Umbigo"><b>Umbigo</b><span>O queridinho do verão maranhense</span></a>
+<a class="tipo" href="#montar" data-tipo="Outro, quero conversar"><b>Outro</b><span>Conta a ideia que ele avalia contigo</span></a>
+</div>
+</section>
+
+<section class="montar" id="montar">
+<div class="joia"><img src="img/joia.jpg" alt="Joia de piercing prateada sobre fundo preto brilhante"></div>
+<div>
+<h2>Monta do teu jeito</h2>
+<p class="sub">Escolhe o tipo e o estilo da joia. No fim, a mensagem chega pronta no WhatsApp do Paiva.</p>
+
+<label>Tipo de piercing</label>
+<div class="opcoes" id="tipos">
+<button class="opcao" aria-pressed="true">Transversal</button>
+<button class="opcao" aria-pressed="false">Nostril</button>
+<button class="opcao" aria-pressed="false">Tragus</button>
+<button class="opcao" aria-pressed="false">Labret lateral</button>
+<button class="opcao" aria-pressed="false">Umbigo</button>
+<button class="opcao" aria-pressed="false">Outro, quero conversar</button>
+</div>
+
+<label>Estilo da joia</label>
+<div class="opcoes" id="joias">
+<button class="opcao" aria-pressed="true">Prateada simples</button>
+<button class="opcao" aria-pressed="false">Dourada</button>
+<button class="opcao" aria-pressed="false">Com pedra</button>
+<button class="opcao" aria-pressed="false">Quero ver as opções</button>
+</div>
+
+<label for="bairro">Teu bairro em São Luís ou região</label>
+<input id="bairro" type="text" placeholder="Ex.: Maiobão, Cohama, Centro" autocomplete="address-level3">
+
+<label for="quando">Quando tu quer fazer</label>
+<select id="quando">
+<option>Quero o primeiro horário livre</option>
+<option>Essa semana</option>
+<option>Semana que vem</option>
+<option>Só quero tirar dúvida por enquanto</option>
+</select>
+
+<div class="resumo">
+<p id="textoResumo"></p>
+<a class="enviar" id="enviar" href="#" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Antes de furar, sabe disso</h2>
+<div class="cuidado">
+<div><h3>Ele vai até ti</h3><p>O atendimento é a domicílio em São Luís e região. Tu não precisa atravessar a cidade com a orelha recém furada.</p></div>
+<div><h3>Joia inclusa</h3><p>Em serviços selecionados a joia já faz parte do atendimento. Confirma no WhatsApp se o teu tipo entra nessa.</p></div>
+<div><h3>Cuidado depois</h3><p>Piercing bonito é piercing bem cuidado. Pergunta a rotina de limpeza no agendamento e segue direitinho.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div><b>Piercings Paiva</b><br>São Luís e região, a domicílio</div>
+<div>Instagram <a href="https://www.instagram.com/piercings.paiva" target="_blank" rel="noopener">@piercings.paiva</a><br>WhatsApp (98) 98464-3200</div>
+</footer>
+
+<a class="flutuante" href="#montar">Agendar horário</a>
+
+<script>
+const cartao=document.getElementById('cartao');
+let girando=false,inicioX=0,baseY=0,atualY=0;
+function aplicar(x,y){cartao.style.transform=`rotateY(${y}deg) rotateX(${x}deg)`}
+cartao.addEventListener('pointerdown',e=>{girando=true;inicioX=e.clientX;cartao.setPointerCapture(e.pointerId)});
+cartao.addEventListener('pointermove',e=>{
+ const r=cartao.getBoundingClientRect();
+ cartao.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+ cartao.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+ if(girando){atualY=Math.max(-26,Math.min(26,baseY+(e.clientX-inicioX)/6));aplicar(0,atualY)}
+});
+['pointerup','pointercancel'].forEach(ev=>cartao.addEventListener(ev,()=>{girando=false;baseY=atualY}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('scroll',()=>{if(!girando){const p=Math.min(scrollY/700,1);aplicar(p*4,-8+p*16)}},{passive:true});
+ aplicar(0,-8);
+}
+let tipo='Transversal',joia='Prateada simples';
+function grupo(id,fn){document.querySelectorAll('#'+id+' .opcao').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .opcao').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b.textContent.trim());atualizar()})}
+grupo('tipos',v=>tipo=v);grupo('joias',v=>joia=v);
+document.querySelectorAll('.tipo').forEach(a=>a.onclick=()=>{
+ tipo=a.dataset.tipo;
+ document.querySelectorAll('#tipos .opcao').forEach(x=>x.setAttribute('aria-pressed',x.textContent.trim()===tipo?'true':'false'));
+ atualizar();
+});
+const bairro=document.getElementById('bairro'),quando=document.getElementById('quando');
+bairro.oninput=atualizar;quando.onchange=atualizar;
+function atualizar(){
+ const onde=bairro.value.trim()||'meu bairro';
+ document.getElementById('textoResumo').innerHTML=`Tu quer <strong>${tipo}</strong> com joia <strong>${joia.toLowerCase()}</strong>, atendimento em <strong>${onde}</strong>. ${quando.value}.`;
+ const msg=`Olá, Paiva! Quero agendar um piercing ${tipo}, joia ${joia.toLowerCase()}. Moro em ${onde}, São Luís e região. ${quando.value}. A joia está inclusa nesse serviço?`;
+ document.getElementById('enviar').href='https://wa.me/5598984643200?text='+encodeURIComponent(msg);
+}
+atualizar();
+</script>
+</body>
+</html>
